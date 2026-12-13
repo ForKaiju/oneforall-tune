@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="#install"><b>Install</b></a> ·
-  <a href="https://forkaiju.github.io/oneforall-tune/"><b>Live preview</b></a> ·
+  <a href="https://forkaiju.github.io/oneforall-tune/"><b>Website</b></a> ·
   <a href="#screenshots"><b>Screenshots</b></a> ·
   <a href="#what-is-real"><b>What is real</b></a> ·
   <a href="#security"><b>Security</b></a> ·
@@ -72,7 +72,7 @@ This removes the installed app and shortcut. Windows changes you already applied
 
 ## Screenshots
 
-Real captures from the running app. The hosted preview uses sample data; the Windows launcher enables live mode.
+Real captures from the running app. The public site hosts this README's landing page and the same screenshots; only the Windows launcher enables live mode.
 
 <p align="center">
   <img src="docs/assets/screenshots/apps.jpg" alt="Apps page with winget categories, install controls, and installed state" width="100%">
@@ -269,9 +269,9 @@ Windows 10 21H2 or newer and Windows 11. Some controls depend on build, hardware
 </details>
 
 <details>
-<summary><b>Why is the hosted demo read-only?</b></summary>
+<summary><b>What does the public website do?</b></summary>
 
-GitHub Pages serves static files. `/api/health` is absent there, so the app stays in preview mode by design. The Windows launcher enables live mode.
+It is a static landing page with screenshots. GitHub Pages has no backend, so it cannot apply changes. The app runs only when you start the Windows launcher on your own PC.
 </details>
 
 ---
