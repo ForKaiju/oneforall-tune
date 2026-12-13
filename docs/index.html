@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneForAll Tune — real Windows tweaks, one honest dashboard</title>
+  <meta name="description" content="An open-source Windows tuning dashboard with a localhost PowerShell engine: reviewable tweaks, winget installs, cleanup, restore points, and undo." />
+  <meta property="og:title" content="OneForAll Tune" />
+  <meta property="og:description" content="Real Windows tweaks, app installs, cleanup, and undo — in one local dashboard." />
+  <meta property="og:image" content="https://forkaiju.github.io/oneforall-tune/assets/screenshots/apps.jpg" />
+  <meta property="og:url" content="https://forkaiju.github.io/oneforall-tune/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#07131b" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="OneForAll Tune home">
+      <img src="assets/logo.svg" alt="" />
+      OneForAll Tune <small>2.4</small>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="https://github.com/ForKaiju/oneforall-tune" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.3 11.3 0 0 0 .7 12a11.3 11.3 0 0 0 7.7 10.8c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.6 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 1-.3 3.1 1.2a10.7 10.7 0 0 1 5.6 0C18.6 4.5 19.6 4.8 19.6 4.8c.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.3-5.1 5.6.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-dark" href="#install">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">PowerShell engine · localhost only</span>
+        <h1>Your PC,<br /><em>in tune.</em></h1>
+        <p>A Windows dashboard that shows the setting before it changes it. Real tweaks, real winget installs, real cleanup — running on your machine, with an undo path for every supported change.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#install">
+            Install for Windows
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ForKaiju/oneforall-tune#readme" target="_blank" rel="noopener">Read the source</a>
+        </div>
+        <div class="install-line">
+          <code id="install-command">irm https://raw.githubusercontent.com/ForKaiju/oneforall-tune/main/install.ps1 | iex</code>
+          <button type="button" data-copy="install-command" aria-label="Copy install command">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            Copy
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span class="chip"><span class="dot"></span> Windows 10 / 11</span>
+          <span class="chip">PowerShell 5.1+</span>
+          <span class="chip">Python tooling</span>
+          <span class="chip">MIT</span>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <img src="assets/screenshots/apps.jpg" width="2000" height="1400" alt="OneForAll Tune Apps page with winget categories, install controls, and installed state" />
+        <figcaption class="hero-note"><span class="status-dot" aria-hidden="true"></span> Preview mode — the demo changes nothing</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="Project facts">
+    <div class="wrap">
+      <div class="stat"><strong>84</strong><span>reviewable tweaks</span></div>
+      <div class="stat"><strong>96</strong><span>apps in the catalog</span></div>
+      <div class="stat"><strong>0</strong><span>cloud dependencies</span></div>
+      <div class="stat"><strong>1</strong><span>undo batch per change</span></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">What it does</span>
+          <h2>Not another mystery script.</h2>
+        </div>
+        <p>Every action is a named operation in a readable PowerShell catalog. The browser never sends a free-form command — only the ID of something already on disk.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg></span>
+          <h3>Review before apply</h3>
+          <p>Draft settings stay staged. The review sheet lists every registry value, service, feature, and package that will change.</p>
+          <span class="tag">Confirmation required</span>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
+          <h3>Undo that means something</h3>
+          <p>Before values are captured per batch. Supported registry, service, DNS, file, and power changes restore in reverse order.</p>
+          <span class="tag">Activity → Undo</span>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+          <h3>winget, not a fake progress bar</h3>
+          <p>Install, upgrade, and remove run through winget in a background job. Output and per-package results stream back to the modal.</p>
+          <span class="tag">Signed package sources</span>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Local by construction</h3>
+          <p>The server binds 127.0.0.1, checks Host and Origin, and requires a per-run token. Static hosting stays a read-only preview.</p>
+          <span class="tag">No cloud account</span>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h7"/></svg></span>
+          <h3>PowerShell + Python tooling</h3>
+          <p>The engine is Windows PowerShell 5.1 compatible. Small Python helpers run the preview server, catalog checks, and HTTP smoke tests.</p>
+          <span class="tag">No build step</span>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+          <h3>Honest about limits</h3>
+          <p>GPU clocks, power limits, fan curves, and BIOS values are guidance only. The app reports that instead of pretending to write firmware.</p>
+          <span class="tag">Marked in the UI</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Real screenshots</span>
+          <h2>The whole dashboard.</h2>
+        </div>
+        <p>Captured from the running app — no promotional mockups. The hosted demo shows the same interface with sample data and no Windows changes.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="assets/screenshots/tweaks.jpg" width="2000" height="1400" loading="lazy" alt="Tweaks page with Essential Tweaks and Windows Update groups" />
+          <figcaption><strong>Tweaks</strong><span>Grouped, explained, staged</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/performance.jpg" width="2000" height="1400" loading="lazy" alt="CPU tuning page with power limit and thermal limit controls" />
+          <figcaption><strong>CPU tuning</strong><span>Power plan controls through powercfg</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/cleanup.jpg" width="2000" height="1400" loading="lazy" alt="Windows cleanup page with recommended items and restore point switch" />
+          <figcaption><strong>Cleanup</strong><span>Reversible items, one review</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/activity.jpg" width="2000" height="1400" loading="lazy" alt="Activity and recovery page showing change history and undo" />
+          <figcaption><strong>Activity</strong><span>Before values and one-click undo</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/profiles.jpg" width="2000" height="1400" loading="lazy" alt="Profiles page with Everyday Balance, Creator Flow, and gaming profiles" />
+          <figcaption><strong>Profiles</strong><span>Starting points, never auto-applied</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshots/settings.jpg" width="2000" height="1400" loading="lazy" alt="Settings page with update channel, appearance, and privacy controls" />
+          <figcaption><strong>Settings</strong><span>Local data, updates, appearance, diagnostics</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Install</span>
+        <h2 class="serif" style="margin:12px 0 18px;font-size:clamp(36px,4.4vw,52px);line-height:1;font-weight:400">Two ways in.</h2>
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h3>One-line install</h3>
+              <p>Run in Windows PowerShell. The script downloads the release, installs to <code>%LOCALAPPDATA%\OneForAllTune</code>, adds a Desktop shortcut, and starts the app.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>Or clone and launch</h3>
+              <p>Download the repository, then double-click <code>Start-OneForAllTune.cmd</code>. It asks for administrator rights with a standard UAC prompt.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>Review the first screen</h3>
+              <p>The app opens at <code>127.0.0.1:8730</code>. The pill in the top-right says whether the PowerShell engine is connected or you are in preview mode.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>Keep a restore point</h3>
+              <p>Create one from Activity &amp; recovery, or leave the cleanup switch on. Undo stays available for supported changes.</p>
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-ghost" style="margin-top:22px" href="https://github.com/ForKaiju/oneforall-tune#install" target="_blank" rel="noopener">Full install notes</a>
+      </div>
+      <div>
+        <div class="terminal">
+          <div class="terminal-bar"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
+<pre><span class="c"># Install (current user, no admin yet)</span>
+<span class="g">irm</span> https://raw.githubusercontent.com/ForKaiju/oneforall-tune/main/install.ps1 | <span class="g">iex</span>
+
+<span class="c"># Or from a clone</span>
+.\Start-OneForAllTune.cmd
+
+<span class="c"># The launcher</span>
+<span class="y">•</span> starts the server on 127.0.0.1:8730–8749
+<span class="y">•</span> requests administrator rights via UAC
+<span class="y">•</span> opens the dashboard in your browser
+<span class="y">•</span> keeps logs in %LOCALAPPDATA%\OneForAllTune\logs</pre>
+        </div>
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V7l-8-4Z"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span>Unsigned scripts may trigger a SmartScreen or execution-policy warning. Read <code>install.ps1</code> first — it only downloads this repository and starts the same files you can inspect.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reality">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">What is real</span>
+          <h2>Clear edges, on purpose.</h2>
+        </div>
+        <p>This table is also the product rule: if Windows cannot do it safely from a local process, OneForAll Tune explains the manual step instead of faking a toggle.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Area</th><th>What happens</th><th>Recovery</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tweaks</td><td>Registry values, services, optional features, and selected commands from a fixed catalog.</td><td>Previous values are stored per batch; undo in Activity.</td><td><span class="pill real">Real</span></td></tr>
+            <tr><td>Apps</td><td><code>winget install</code>, <code>winget upgrade</code>, and <code>winget uninstall</code> for mapped package IDs.</td><td>Reinstall or remove manually; package downloads are not rolled back.</td><td><span class="pill real">Real</span></td></tr>
+            <tr><td>Cleanup</td><td>Privacy values, startup shortcuts, optional features, and selected Store packages.</td><td>Batch undo for reversible items; removed packages need a Store reinstall.</td><td><span class="pill real">Real</span></td></tr>
+            <tr><td>CPU</td><td>Power-plan controls through <code>powercfg</code>: boost mode, core parking, idle states.</td><td>Recorded AC/DC values restore through undo.</td><td><span class="pill real">Real</span></td></tr>
+            <tr><td>GPU</td><td>Clocks, power limits, fan curves, and undervolts are explained, never written.</td><td>Use NVIDIA App, AMD Software, or Afterburner.</td><td><span class="pill guided">Guidance</span></td></tr>
+            <tr><td>BIOS</td><td>Firmware settings remain a firmware job. The app links the safe path and recovery steps.</td><td>Clear CMOS or load optimized defaults.</td><td><span class="pill guided">Guidance</span></td></tr>
+            <tr><td>Restore point</td><td>Windows <code>Checkpoint-Computer</code>, created on request or before cleanup.</td><td>Windows System Protection.</td><td><span class="pill real">Real</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Before you click apply.</h2>
+        </div>
+        <p>Short answers, no magic. The README goes deeper into the security model and every endpoint.</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Does this actually change Windows?</summary>
+          <p>Yes, when the page is opened through the Windows launcher. The PowerShell engine applies registry values, services, optional features, DNS settings, power-plan values, and winget packages. If the backend is not running, the page stays in preview mode and nothing is applied.</p>
+        </details>
+        <details>
+          <summary>Is PowerShell or Python required?</summary>
+          <p>Windows PowerShell 5.1 is built into Windows 10 and 11, so the app needs no install. Python is optional developer tooling: <code>tools/ot.py preview</code> serves the static demo, and <code>tools/ot.py check</code> validates links and catalog coverage. The shipped app never requires Python.</p>
+        </details>
+        <details>
+          <summary>Why does it need administrator rights?</summary>
+          <p>HKLM registry keys, Windows services, optional features, and restore points need elevation. The launcher requests it with a normal UAC prompt. If you decline, the app still loads in limited mode and reports protected operations as skipped.</p>
+        </details>
+        <details>
+          <summary>Can I undo everything?</summary>
+          <p>No — and the UI says so. Supported registry, service, DNS, startup-file, feature, and power changes restore from a saved batch. Removed Store packages and uninstalled apps are not downloaded again automatically. A Windows restore point is the broader safety net.</p>
+        </details>
+        <details>
+          <summary>Is any data sent to a server?</summary>
+          <p>No cloud service, no account, no analytics. The server binds loopback only and serves the local UI. Activity history and recovery batches live under <code>%LOCALAPPDATA%\OneForAllTune</code>.</p>
+        </details>
+        <details>
+          <summary>Why are GPU and BIOS controls not automated?</summary>
+          <p>Those values belong to vendor drivers or firmware. Writing them from a generic script is how machines end up unstable or unable to boot. OneForAll Tune keeps them as documented guidance and marks them clearly.</p>
+        </details>
+        <details>
+          <summary>How do I uninstall it?</summary>
+          <p>Run <code>install.ps1 -Uninstall</code> from a clone, or remove the app folder and shortcut. Windows changes you already applied stay until you undo them, which is why Activity &amp; recovery comes first.</p>
+        </details>
+        <details>
+          <summary>Which Windows versions are supported?</summary>
+          <p>Windows 10 21H2 or newer and Windows 11. Some controls depend on the build, hardware, and whether winget (App Installer) is present; unsupported items are skipped with a message.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span class="footer-brand"><img src="assets/logo.svg" alt="" /> OneForAll Tune</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/ForKaiju/oneforall-tune" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ForKaiju/oneforall-tune/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a href="https://github.com/ForKaiju/oneforall-tune/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://github.com/ForKaiju/oneforall-tune/issues" target="_blank" rel="noopener">Report an issue</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>OneForAll Tune is an independent community project. Windows is a trademark of Microsoft.</span>
+      <span>© <span id="year">2026</span> · Built for cautious tuning.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const target = document.getElementById(button.dataset.copy);
+      if (!target) return;
+      const text = target.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      const original = button.innerHTML;
+      button.textContent = 'Copied';
+      setTimeout(() => { button.innerHTML = original; }, 1600);
+    });
+  });
+</script>
+</body>
+</html>

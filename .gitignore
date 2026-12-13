@@ -1,0 +1,17 @@
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+
+*.log
+*.tmp
+*.pyc
+__pycache__/
+node_modules/
+
+.vscode/
+.idea/
+
+OneForAll-Tune.zip
+*.zip
