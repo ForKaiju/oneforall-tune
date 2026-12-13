@@ -166,7 +166,7 @@ PowerShell HttpListener on 127.0.0.1:8730–8749
 - No telemetry, no update ping, no cloud account.
 - winget runs as the same user; elevation is requested explicitly by the launcher, and the browser is opened through `explorer.exe` so it does not inherit the elevated process.
 
-This is a local power tool, not a sandbox. Review the source before running it with administrator rights.
+This is a local power tool, not a sandbox. Review the source before running it with administrator rights. To report a bypass privately, follow [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -278,7 +278,7 @@ GitHub Pages serves static files. `/api/health` is absent there, so the app stay
 
 ## Contributing
 
-Hardware reports, recovery notes, and copy fixes are welcome. A useful contribution explains the trade-off, not just the setting.
+Hardware reports, recovery notes, and copy fixes are welcome. A useful contribution explains the trade-off, not just the setting. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 - Open an issue with your Windows build, CPU/GPU, and the exact step that failed.
 - Keep catalog changes paired with an undo path or an explicit **not reversible** label.

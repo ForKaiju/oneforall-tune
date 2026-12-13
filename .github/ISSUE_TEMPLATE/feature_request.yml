@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a tweak, app mapping, or workflow improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Good requests explain the trade-off and the recovery path, not just the setting.
+        Firmware, GPU voltage, and fan-curve automation need a tested recovery plan before they can be considered.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: "I want to ... but currently ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: recovery
+    attributes:
+      label: How can it be undone?
+      description: Registry, service, file, powercfg, package, or guidance only.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      placeholder: "Windows 11 24H2, build 26100"
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the existing issues and the "What is real" table.
+          required: true
+        - label: This does not require a second runtime or cloud account.
+          required: true

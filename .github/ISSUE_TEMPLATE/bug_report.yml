@@ -1,0 +1,91 @@
+name: Bug report
+description: Something in the dashboard or PowerShell engine did not work
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not paste tokens, passwords, or personal file paths.
+        For security issues, use the private advisory link in SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: OneForAll Tune version
+      description: Shown in the status bar and on the release page.
+      placeholder: "2.4.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      description: Run `winver` and paste the full line.
+      placeholder: "Windows 11 Pro 24H2, build 26100.xxxx"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: CPU and GPU
+      placeholder: "Ryzen 7 7800X3D / RTX 4070"
+    validations:
+      required: true
+  - type: dropdown
+    id: elevated
+    attributes:
+      label: Was the launcher running as administrator?
+      options:
+        - "Yes"
+        - "No — limited mode"
+        - "Not sure"
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      description: Page or operation, for example Tweaks → Disable telemetry, Apps → winget install, Cleanup.
+      placeholder: "Apps → install Google.Chrome"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include the on-screen result and, for winget, the full job output.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: From `%LOCALAPPDATA%\OneForAllTune\logs`. Remove personal paths if needed.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions.
+          required: true
+        - label: I removed tokens and personal information from this report.
+          required: true
